@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Button, type ButtonSize, type ButtonVariant } from "@/components/common";
 import { DropdownShowcase } from "./DropdownShowcase";
+import { InputShowcase } from "./InputShowcase";
 
 const variants: ButtonVariant[] = ["filled", "outline", "ghost"];
 const sizes: ButtonSize[] = ["giant", "large", "medium", "small", "tiny"];
@@ -91,6 +92,11 @@ export default function SandboxPage() {
       <Showcase title="Dropdown">
         <DropdownShowcase />
       </Showcase>
+
+      <Showcase title="Input">
+        <InputShowcase />
+      </Showcase>
+
     </>
   );
 }
