@@ -30,6 +30,8 @@ Abre http://localhost:3000. Health check: http://localhost:3000/api/health
 | `npm run build` | Build de producción (salida `standalone`) |
 | `npm run start` | Servir el build |
 | `npm run lint` | ESLint |
+| `npm test` | Tests unitarios (Vitest + Testing Library) |
+| `npm run test:watch` | Tests en modo watch |
 
 ## Variables de entorno
 
