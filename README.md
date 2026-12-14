@@ -10,7 +10,7 @@ Tienda en línea de La Farmacia Homeopática.
 
 ## Requisitos
 
-- Node.js 24 LTS (mínimo 20.9)
+- Node.js 24.24.0 LTS o superior (versión fijada en `.nvmrc`; usa `nvm use`)
 
 ## Arrancar en local
 
