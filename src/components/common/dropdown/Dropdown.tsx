@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, NavArrowDown } from "iconoir-react";
 import { useEffect, useId, useRef, useState } from "react";
 
 export interface DropdownOption {
@@ -108,7 +109,7 @@ export function Dropdown({
         }
       >
         <span className="truncate">{triggerLabel}</span>
-        <ChevronIcon className={`size-4 shrink-0 text-zinc-400 transition-transform ${isOpen ? "rotate-180 text-sky-500" : ""}`} />
+        <NavArrowDown aria-hidden strokeWidth={2} className={`size-4 shrink-0 text-zinc-400 transition-transform ${isOpen ? "rotate-180 text-sky-500" : ""}`} />
       </button>
 
       {isOpen && (
@@ -138,7 +139,7 @@ export function Dropdown({
                 {indicator === "checkbox" ? (
                   <Checkbox checked={isSelected} disabled={option.disabled} />
                 ) : (
-                  isSelected && <CheckIcon className="size-4 text-sky-500" />
+                  isSelected && <Check aria-hidden strokeWidth={3} className="size-4 text-sky-500" />
                 )}
               </button>
             );
@@ -158,23 +159,7 @@ function Checkbox({ checked, disabled }: { checked: boolean; disabled?: boolean 
 
   return (
     <span aria-hidden="true" className={`flex size-4 shrink-0 items-center justify-center rounded border ${stateClasses}`}>
-      {checked && <CheckIcon className="size-3" />}
+      {checked && <Check aria-hidden strokeWidth={3} className="size-3" />}
     </span>
-  );
-}
-
-function ChevronIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" className={className}>
-      <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function CheckIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} aria-hidden="true" className={className}>
-      <path d="m5 12 5 5 9-10" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }

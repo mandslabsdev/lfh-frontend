@@ -1,21 +1,9 @@
+import { Star } from "iconoir-react";
 import { Input, type InputSize, type InputStatus, type InputVariant } from "@/components/common";
 
 const sizes: InputSize[] = ["large", "medium"];
 const variants: InputVariant[] = ["filled", "outline"];
 const statuses: InputStatus[] = ["success", "info", "warning", "error"];
-
-// Sample icon for the sandbox only (Iconoir "star").
-function StarIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-      <path
-        d="M8.587 8.236 11.185 3.004a.9.9 0 0 1 1.63 0l2.598 5.232 5.808.844a.902.902 0 0 1 .503 1.542l-4.202 4.07.992 5.75c.127.738-.652 1.3-1.32.952L12 18.678l-5.195 2.716c-.668.349-1.447-.214-1.32-.953l.992-5.75-4.202-4.07a.902.902 0 0 1 .503-1.54l5.809-.845Z"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 const statusText: Record<InputStatus, string> = {
   success: "Success Text",
@@ -40,7 +28,7 @@ export function InputShowcase() {
               label="Label"
               placeholder="Placeholder"
               helperText="Helper Text"
-              leftIcon={<StarIcon />}
+              leftIcon={<Star aria-hidden />}
             />
             <Input
               size={size}
@@ -48,7 +36,7 @@ export function InputShowcase() {
               label="Label"
               defaultValue="Filled value"
               helperText="Helper Text"
-              leftIcon={<StarIcon />}
+              leftIcon={<Star aria-hidden />}
             />
             <Input
               size={size}
@@ -56,7 +44,7 @@ export function InputShowcase() {
               label="Label"
               placeholder="Placeholder"
               helperText="Helper Text"
-              leftIcon={<StarIcon />}
+              leftIcon={<Star aria-hidden />}
               disabled
             />
             {statuses.map((status) => (
@@ -68,7 +56,7 @@ export function InputShowcase() {
                 label="Label"
                 defaultValue="Placeholder"
                 helperText={statusText[status]}
-                leftIcon={<StarIcon />}
+                leftIcon={<Star aria-hidden />}
               />
             ))}
             <Input size={size} variant={variant} label="No icons" placeholder="Placeholder" />
