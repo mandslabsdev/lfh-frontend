@@ -4,6 +4,7 @@ import { Button, type ButtonSize, type ButtonVariant } from "@/components/common
 import { DropdownShowcase } from "./DropdownShowcase";
 import { InputShowcase } from "./InputShowcase";
 import { ModalShowcase } from "./ModalShowcase";
+import { TokensShowcase } from "./TokensShowcase";
 
 const variants: ButtonVariant[] = ["filled", "outline", "ghost"];
 const sizes: ButtonSize[] = ["giant", "large", "medium", "small", "tiny"];
@@ -76,6 +77,10 @@ export default function SandboxPage() {
 
       <Showcase title="Modal">
         <ModalShowcase />
+      </Showcase>
+
+      <Showcase title="Tokens">
+        <TokensShowcase />
       </Showcase>
     </>
   );

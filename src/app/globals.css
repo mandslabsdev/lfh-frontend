@@ -86,6 +86,83 @@
   --color-lime-900: #e4fc2f;
 }
 
+/*
+ * Typography and shadows from the same Figma page (text and effect styles).
+ * Each text token sets size, line height and weight: text-h1, text-b3, text-button-large.
+ * The family is separate: font-sans (Poppins, default) or font-label (Inter).
+ */
+@theme {
+  --text-h1: 3rem;
+  --text-h1--line-height: 3.625rem;
+  --text-h1--font-weight: 600;
+  --text-h2: 2.5rem;
+  --text-h2--line-height: 3rem;
+  --text-h2--font-weight: 600;
+  --text-h3: 2rem;
+  --text-h3--line-height: 2.375rem;
+  --text-h3--font-weight: 600;
+  --text-h4: 1.75rem;
+  --text-h4--line-height: 2.125rem;
+  --text-h4--font-weight: 600;
+  --text-h5: 1.5rem;
+  --text-h5--line-height: 1.75rem;
+  --text-h5--font-weight: 600;
+  --text-s1: 1.125rem;
+  --text-s1--line-height: 1.75rem;
+  --text-s1--font-weight: 600;
+  --text-s2: 1rem;
+  --text-s2--line-height: 1.5rem;
+  --text-s2--font-weight: 600;
+  --text-b1: 1rem;
+  --text-b1--line-height: 1.5rem;
+  --text-b1--font-weight: 400;
+  --text-b2: 1rem;
+  --text-b2--line-height: 1.5rem;
+  --text-b2--font-weight: 500;
+  --text-b3: 0.875rem;
+  --text-b3--line-height: 1.25rem;
+  --text-b3--font-weight: 400;
+  --text-b4: 0.875rem;
+  --text-b4--line-height: 1.25rem;
+  --text-b4--font-weight: 500;
+  --text-c1: 0.75rem;
+  --text-c1--line-height: 1rem;
+  --text-c1--font-weight: 400;
+  --text-c2: 0.75rem;
+  --text-c2--line-height: 1rem;
+  --text-c2--font-weight: 500;
+  --text-c3: 0.625rem;
+  --text-c3--line-height: 0.875rem;
+  --text-c3--font-weight: 500;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--font-weight: 500;
+  --text-button-giant: 1.125rem;
+  --text-button-giant--line-height: 1.5rem;
+  --text-button-giant--font-weight: 600;
+  --text-button-large: 1rem;
+  --text-button-large--line-height: 1.5rem;
+  --text-button-large--font-weight: 600;
+  --text-button-medium: 0.875rem;
+  --text-button-medium--line-height: 1rem;
+  --text-button-medium--font-weight: 600;
+  --text-button-small: 0.75rem;
+  --text-button-small--line-height: 1rem;
+  --text-button-small--font-weight: 600;
+  --text-button-tiny: 0.625rem;
+  --text-button-tiny--line-height: 0.75rem;
+  --text-button-tiny--font-weight: 600;
+
+  --shadow-100: 0 4px 4px -2px rgb(19 25 39 / 0.08), 0 2px 4px -2px rgb(19 25 39 / 0.12);
+  --shadow-200: 0 8px 8px -4px rgb(19 25 39 / 0.08), 0 4px 6px -4px rgb(19 25 39 / 0.12);
+  --shadow-300: 0 8px 16px -6px rgb(19 25 39 / 0.08), 0 6px 8px -6px rgb(19 25 39 / 0.12);
+  --shadow-400: 0 8px 24px -4px rgb(19 25 39 / 0.08), 0 6px 12px -6px rgb(19 25 39 / 0.12);
+  --shadow-500: 0 10px 32px -4px rgb(19 25 39 / 0.1), 0 6px 14px -6px rgb(19 25 39 / 0.12);
+  --shadow-600: 0 12px 42px -4px rgb(19 25 39 / 0.12), 0 8px 18px -6px rgb(19 25 39 / 0.12);
+  --shadow-700: 0 14px 64px -4px rgb(19 25 39 / 0.12), 0 8px 22px -6px rgb(19 25 39 / 0.12);
+  --shadow-800: 0 18px 88px -4px rgb(19 25 39 / 0.14), 0 8px 28px -6px rgb(19 25 39 / 0.12);
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

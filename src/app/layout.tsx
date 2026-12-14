@@ -9,11 +9,11 @@ const poppins = Poppins({
   weight: ["400", "500", "600"],
 });
 
-// Figma uses Inter Medium for form labels.
+// Inter: form labels (Medium) and the Inter versions of the Figma text styles.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["500"],
+  weight: ["400", "500", "600"],
 });
 
 const geistMono = Geist_Mono({
