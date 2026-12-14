@@ -14,7 +14,10 @@ export interface InputProps extends Omit<ComponentPropsWithRef<"input">, "size">
   helperText?: ReactNode;
   /** Icon rendered before the text. Use SVGs drawn with `currentColor`. */
   leftIcon?: ReactNode;
-  /** Icon rendered after the text. Use SVGs drawn with `currentColor`. */
+  /**
+   * Icon or control rendered after the text (e.g. show password, clear).
+   * Not a dropdown chevron: use `Dropdown` for selection.
+   */
   rightIcon?: ReactNode;
   /** Classes for the outer wrapper (label + field + helper text). */
   containerClassName?: string;

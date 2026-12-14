@@ -4,7 +4,7 @@ const sizes: InputSize[] = ["large", "medium"];
 const variants: InputVariant[] = ["filled", "outline"];
 const statuses: InputStatus[] = ["success", "info", "warning", "error"];
 
-// Sample icons for the sandbox only (Iconoir "star" and "nav-arrow-down").
+// Sample icon for the sandbox only (Iconoir "star").
 function StarIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
@@ -13,14 +13,6 @@ function StarIcon() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-    </svg>
-  );
-}
-
-function ChevronDownIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-      <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -49,7 +41,6 @@ export function InputShowcase() {
               placeholder="Placeholder"
               helperText="Helper Text"
               leftIcon={<StarIcon />}
-              rightIcon={<ChevronDownIcon />}
             />
             <Input
               size={size}
@@ -58,7 +49,6 @@ export function InputShowcase() {
               defaultValue="Filled value"
               helperText="Helper Text"
               leftIcon={<StarIcon />}
-              rightIcon={<ChevronDownIcon />}
             />
             <Input
               size={size}
@@ -67,7 +57,6 @@ export function InputShowcase() {
               placeholder="Placeholder"
               helperText="Helper Text"
               leftIcon={<StarIcon />}
-              rightIcon={<ChevronDownIcon />}
               disabled
             />
             {statuses.map((status) => (
@@ -80,7 +69,6 @@ export function InputShowcase() {
                 defaultValue="Placeholder"
                 helperText={statusText[status]}
                 leftIcon={<StarIcon />}
-                rightIcon={<ChevronDownIcon />}
               />
             ))}
             <Input size={size} variant={variant} label="No icons" placeholder="Placeholder" />
