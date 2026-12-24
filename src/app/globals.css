@@ -84,6 +84,9 @@
   --color-lime-700: #e9fd52;
   --color-lime-800: #e6fc40;
   --color-lime-900: #e4fc2f;
+
+  /* From the Desktop page: not in the Figma palette yet. */
+  --color-badge: #ff0004;
 }
 
 /*
