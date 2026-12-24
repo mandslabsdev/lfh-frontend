@@ -1,6 +1,7 @@
 import { useId, type ComponentPropsWithRef, type ReactNode } from "react";
 
-export type InputSize = "large" | "medium";
+/** `compact` is the thin field of the catalog filters. */
+export type InputSize = "large" | "medium" | "compact";
 export type InputVariant = "filled" | "outline";
 export type InputStatus = "success" | "info" | "warning" | "error";
 
@@ -24,33 +25,40 @@ export interface InputProps extends Omit<ComponentPropsWithRef<"input">, "size">
 }
 
 const fieldBaseClasses =
-  "flex w-full items-center gap-3 border-[1.5px] transition-colors [&_svg]:size-6 [&_svg]:shrink-0";
+  "flex w-full items-center transition-colors [&_svg]:shrink-0";
 
 const fieldSizeClasses: Record<InputSize, string> = {
-  large: "p-3",
-  medium: "px-3 py-2",
+  large: "h-12 gap-3 border-[1.5px] px-[10.5px] [&_svg]:size-6",
+  medium: "h-10 gap-3 border-[1.5px] px-[10.5px] [&_svg]:size-6",
+  compact: "h-[25px] gap-2.5 border-[0.6px] px-2 [&_svg]:size-3",
 };
 
 const textSizeClasses: Record<InputSize, string> = {
   large: "text-b1",
   medium: "text-b3",
+  compact: "text-c1",
 };
 
 /** Default, hover and focus colors when there is no status. */
 const interactiveClasses: Record<InputVariant, string> = {
   filled:
-    "border-grey-200 bg-grey-50 text-grey-400 " +
-    "hover:not-focus-within:border-grey-400 hover:not-focus-within:bg-grey-100 " +
+    "border-cool-grey-200 bg-cool-grey-50 text-grey-400 " +
+    "hover:not-focus-within:border-cool-grey-400 hover:not-focus-within:bg-cool-grey-100 " +
     "focus-within:border-primary-500 focus-within:bg-primary-50 focus-within:text-primary-500",
   outline:
-    "border-grey-200 bg-white text-grey-400 " +
-    "hover:not-focus-within:border-grey-400 " +
+    "border-cool-grey-200 bg-white text-grey-400 " +
+    "hover:not-focus-within:border-cool-grey-400 " +
     "focus-within:border-primary-500 focus-within:text-primary-500",
 };
 
+/** The compact field has a darker border and icon at rest. */
+const compactInteractiveClasses =
+  "border-grey-400 bg-white text-grey-600 hover:not-focus-within:border-grey-600 " +
+  "focus-within:border-primary-500 focus-within:text-primary-500";
+
 const disabledClasses: Record<InputVariant, string> = {
-  filled: "border-grey-200 bg-grey-50 text-white",
-  outline: "border-grey-200 bg-white text-white",
+  filled: "border-cool-grey-200 bg-cool-grey-50 text-white",
+  outline: "border-cool-grey-200 bg-white text-white",
 };
 
 /** Border and icon color per status. */
@@ -103,7 +111,9 @@ export function Input({
     ? disabledClasses[variant]
     : status
       ? [statusClasses[status], variant === "filled" ? statusBackgroundClasses[status] : "bg-white"].join(" ")
-      : interactiveClasses[variant];
+      : size === "compact"
+        ? compactInteractiveClasses
+        : interactiveClasses[variant];
 
   const helperStateClasses = disabled
     ? "text-grey-300"

@@ -12,6 +12,9 @@ export interface DropdownOption {
 /** How a selected option is marked in the list. */
 export type DropdownIndicator = "checkbox" | "check";
 
+/** `compact` is the thin control used to sort the catalog. */
+export type DropdownSize = "large" | "compact";
+
 export interface DropdownProps {
   options: DropdownOption[];
   /** Selected values. Holds at most one value when `multiple` is false. */
@@ -19,6 +22,7 @@ export interface DropdownProps {
   onChange: (value: string[]) => void;
   multiple?: boolean;
   indicator?: DropdownIndicator;
+  size?: DropdownSize;
   placeholder?: string;
   /** Trigger text when several options are selected. */
   formatSelected?: (count: number) => string;
@@ -26,6 +30,32 @@ export interface DropdownProps {
   className?: string;
   "aria-label"?: string;
 }
+
+const triggerSizeClasses: Record<DropdownSize, string> = {
+  large: "h-12 border-[1.5px] px-[10.5px] text-b1 text-black",
+  compact: "h-6 border-[0.6px] px-2 text-c1 text-grey-600",
+};
+
+const triggerBorderClasses: Record<DropdownSize, string> = {
+  large: "border-cool-grey-200",
+  compact: "border-grey-400",
+};
+
+/** Figma only draws the large menu; the compact one keeps its proportions. */
+const menuSizeClasses: Record<DropdownSize, string> = {
+  large: "mt-4 gap-2 py-2",
+  compact: "mt-1 py-1",
+};
+
+const optionSizeClasses: Record<DropdownSize, string> = {
+  large: "h-12 pr-4 pl-3 text-b1",
+  compact: "h-8 px-2 text-c1",
+};
+
+const markSizeClasses: Record<DropdownSize, string> = {
+  large: "size-6",
+  compact: "size-4",
+};
 
 const defaultFormatSelected = (count: number) =>
   `Selected: ${count} option${count === 1 ? "" : "s"}`;
@@ -40,6 +70,7 @@ export function Dropdown({
   onChange,
   multiple = false,
   indicator = "checkbox",
+  size = "large",
   placeholder = "Select",
   formatSelected = defaultFormatSelected,
   disabled = false,
@@ -101,15 +132,21 @@ export function Dropdown({
         aria-expanded={isOpen}
         aria-controls={listId}
         onClick={() => setIsOpen((open) => !open)}
-        className={
-          "flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-lg border bg-white px-3 text-sm transition-colors " +
-          "hover:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200 " +
-          "disabled:pointer-events-none disabled:border-zinc-200 disabled:bg-zinc-50 disabled:text-zinc-300 " +
-          (isOpen ? "border-sky-400 ring-2 ring-indigo-200" : "border-zinc-200")
-        }
+        className={[
+          "flex w-full cursor-pointer items-center justify-between gap-3 bg-white transition-colors",
+          "hover:border-primary-500 focus-visible:border-primary-500 focus-visible:ring-3 focus-visible:ring-focus focus-visible:outline-none",
+          "disabled:pointer-events-none disabled:border-cool-grey-200 disabled:text-grey-300",
+          triggerSizeClasses[size],
+          isOpen ? "border-primary-500 ring-3 ring-focus" : triggerBorderClasses[size],
+        ].join(" ")}
       >
         <span className="truncate">{triggerLabel}</span>
-        <NavArrowDown aria-hidden strokeWidth={2} className={`size-4 shrink-0 text-zinc-400 transition-transform ${isOpen ? "rotate-180 text-sky-500" : ""}`} />
+        <NavArrowDown
+          aria-hidden
+          className={`size-6 shrink-0 transition-transform ${
+            disabled ? "text-white" : isOpen ? "rotate-180 text-primary-900" : "text-grey-400"
+          }`}
+        />
       </button>
 
       {isOpen && (
@@ -117,7 +154,7 @@ export function Dropdown({
           id={listId}
           role="listbox"
           aria-multiselectable={multiple}
-          className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg bg-white py-1 shadow-lg ring-1 ring-zinc-100"
+          className={`absolute z-10 flex w-full flex-col border-[0.6px] border-grey-400 bg-white ${menuSizeClasses[size]}`}
         >
           {options.map((option) => {
             const isSelected = value.includes(option.value);
@@ -130,16 +167,16 @@ export function Dropdown({
                 disabled={option.disabled}
                 onClick={() => toggleOption(option.value)}
                 className={
-                  "flex h-10 w-full cursor-pointer items-center justify-between gap-2 px-3 text-left text-sm transition-colors " +
-                  "hover:bg-sky-50 focus-visible:bg-sky-50 focus-visible:outline-none " +
-                  "disabled:pointer-events-none disabled:text-zinc-300"
+                  "flex w-full cursor-pointer items-center justify-between gap-3 text-left text-black transition-colors " +
+                  "hover:bg-primary-50 focus-visible:bg-primary-50 focus-visible:outline-none " +
+                  `disabled:pointer-events-none disabled:text-grey-300 ${optionSizeClasses[size]}`
                 }
               >
                 <span className="truncate">{option.label}</span>
                 {indicator === "checkbox" ? (
-                  <Checkbox checked={isSelected} disabled={option.disabled} />
+                  <Checkbox checked={isSelected} disabled={option.disabled} size={size} />
                 ) : (
-                  isSelected && <Check aria-hidden strokeWidth={3} className="size-4 text-sky-500" />
+                  isSelected && <Check aria-hidden className={`shrink-0 text-primary-500 ${markSizeClasses[size]}`} />
                 )}
               </button>
             );
@@ -150,16 +187,19 @@ export function Dropdown({
   );
 }
 
-function Checkbox({ checked, disabled }: { checked: boolean; disabled?: boolean }) {
+function Checkbox({ checked, disabled, size }: { checked: boolean; disabled?: boolean; size: DropdownSize }) {
   const stateClasses = disabled
-    ? "border-zinc-300"
+    ? "border-[1.5px] border-grey-300 text-grey-300"
     : checked
-      ? "border-sky-500 bg-sky-500 text-white"
-      : "border-sky-400";
+      ? "bg-primary-500 text-white"
+      : "border-[1.5px] border-primary-500";
 
   return (
-    <span aria-hidden="true" className={`flex size-4 shrink-0 items-center justify-center rounded border ${stateClasses}`}>
-      {checked && <Check aria-hidden strokeWidth={3} className="size-3" />}
+    <span
+      aria-hidden="true"
+      className={`flex shrink-0 items-center justify-center p-0.5 ${markSizeClasses[size]} ${stateClasses}`}
+    >
+      {checked && <Check aria-hidden className="size-full" />}
     </span>
   );
 }

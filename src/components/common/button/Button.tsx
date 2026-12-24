@@ -1,7 +1,8 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 export type ButtonVariant = "filled" | "outline" | "ghost";
-export type ButtonSize = "giant" | "large" | "medium" | "small" | "tiny";
+/** `compact` is the button of the product cards. */
+export type ButtonSize = "giant" | "large" | "medium" | "small" | "compact" | "tiny";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -13,36 +14,41 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const baseClasses =
-  "inline-flex shrink-0 cursor-pointer items-center justify-center font-semibold transition-colors " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 " +
-  "disabled:pointer-events-none";
+  "inline-flex shrink-0 cursor-pointer items-center justify-center transition-colors [&_svg]:shrink-0 " +
+  "focus-visible:outline-none focus-visible:ring-3 disabled:pointer-events-none";
 
 const variantClasses: Record<ButtonVariant, string> = {
   filled:
-    "bg-sky-500 text-white hover:bg-sky-400 active:bg-sky-600 " +
-    "disabled:bg-zinc-200 disabled:text-zinc-400",
+    "bg-primary-900 text-white hover:bg-primary-700 active:bg-primary-500 " +
+    "focus-visible:bg-primary-500 focus-visible:ring-primary-200 " +
+    "disabled:bg-cool-grey-200 disabled:text-grey-300",
   outline:
-    "border border-sky-400 text-sky-500 hover:bg-sky-50 active:bg-sky-100 " +
-    "focus-visible:border-indigo-300 disabled:border-zinc-200 disabled:text-zinc-300",
+    "inset-ring-[1.5px] inset-ring-primary-500 text-primary-900 hover:bg-primary-50 active:bg-primary-100 " +
+    "focus-visible:bg-white focus-visible:ring-focus " +
+    "disabled:inset-ring-cool-grey-200 disabled:text-grey-300",
   ghost:
-    "text-sky-500 hover:bg-sky-50 active:bg-sky-100 disabled:text-zinc-300",
+    "text-primary-900 hover:bg-primary-50 active:bg-primary-100 " +
+    "focus-visible:bg-white focus-visible:ring-focus disabled:text-grey-300",
 };
 
+/** Figma sets the small and tiny labels in Inter and the rest in Poppins. */
 const sizeClasses: Record<ButtonSize, string> = {
-  giant: "h-14 px-6 gap-3 rounded-xl text-lg [&_svg]:size-6",
-  large: "h-12 px-5 gap-2.5 rounded-xl text-base [&_svg]:size-5",
-  medium: "h-10 px-4 gap-2 rounded-lg text-sm [&_svg]:size-4",
-  small: "h-8 px-3 gap-1.5 rounded-lg text-xs [&_svg]:size-3.5",
-  tiny: "h-6 px-2 gap-1 rounded-md text-[10px] [&_svg]:size-3",
+  giant: "h-14 px-6 text-button-giant [&_svg]:size-6",
+  large: "h-12 px-5 text-button-large [&_svg]:size-6",
+  medium: "h-10 px-4 text-button-medium [&_svg]:size-6",
+  small: "h-8 px-3 font-label text-button-small [&_svg]:size-4",
+  compact: "h-[27px] px-1.5 text-button-small [&_svg]:size-4",
+  tiny: "h-6 px-2 font-label text-button-tiny [&_svg]:size-4",
 };
 
 /** Square dimensions used when the button only contains an icon. */
 const iconOnlyClasses: Record<ButtonSize, string> = {
-  giant: "w-14 px-0",
-  large: "w-12 px-0",
-  medium: "w-10 px-0",
-  small: "w-8 px-0",
-  tiny: "w-6 px-0",
+  giant: "size-14 [&_svg]:size-6",
+  large: "size-12 [&_svg]:size-6",
+  medium: "size-10 [&_svg]:size-6",
+  small: "size-8 [&_svg]:size-6",
+  compact: "size-[27px] [&_svg]:size-4",
+  tiny: "size-6 [&_svg]:size-4",
 };
 
 /**
@@ -64,8 +70,7 @@ export function Button({
   const classes = [
     baseClasses,
     variantClasses[variant],
-    sizeClasses[size],
-    isIconOnly && iconOnlyClasses[size],
+    isIconOnly ? iconOnlyClasses[size] : sizeClasses[size],
     className,
   ]
     .filter(Boolean)
@@ -74,7 +79,7 @@ export function Button({
   return (
     <button type={type} className={classes} {...props}>
       {leftIcon}
-      {children}
+      {!isIconOnly && <span className="px-2">{children}</span>}
       {rightIcon}
     </button>
   );

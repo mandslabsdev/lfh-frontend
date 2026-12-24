@@ -28,6 +28,9 @@ export function DropdownShowcase() {
       <Example label="Multiple · check">
         <Dropdown options={options} value={checks} onChange={setChecks} multiple indicator="check" />
       </Example>
+      <Example label="Compact">
+        <Dropdown options={options} value={single} onChange={setSingle} indicator="check" size="compact" />
+      </Example>
       <Example label="Disabled">
         <Dropdown options={options} value={[]} onChange={() => {}} disabled />
       </Example>

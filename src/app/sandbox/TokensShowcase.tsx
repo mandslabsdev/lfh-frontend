@@ -14,6 +14,7 @@ const textStyles = [
   { className: "text-c1", name: "C1 Caption", spec: "12 / 16 · 400" },
   { className: "text-c2", name: "C2 Caption", spec: "12 / 16 · 500" },
   { className: "text-c3", name: "C3 Caption", spec: "10 / 14 · 500" },
+  { className: "text-c4", name: "C4 Discount", spec: "10 / 15 · 400" },
   { className: "text-label", name: "LABEL", spec: "12 / 16 · 500" },
   { className: "text-button-giant", name: "Button Giant", spec: "18 / 24 · 600" },
   { className: "text-button-large", name: "Button Large", spec: "16 / 24 · 600" },
@@ -33,7 +34,23 @@ const shadows = [
   "shadow-800",
 ];
 
-/** Typography and shadow tokens from the Figma text and effect styles. */
+const colors = [
+  { className: "bg-grey-50", name: "grey-50" },
+  { className: "bg-grey-100", name: "grey-100" },
+  { className: "bg-grey-200", name: "grey-200" },
+  { className: "bg-grey-400", name: "grey-400" },
+  { className: "bg-cool-grey-50", name: "cool-grey-50" },
+  { className: "bg-cool-grey-100", name: "cool-grey-100" },
+  { className: "bg-cool-grey-200", name: "cool-grey-200" },
+  { className: "bg-cool-grey-400", name: "cool-grey-400" },
+  { className: "bg-badge", name: "badge" },
+  { className: "bg-focus", name: "focus" },
+  { className: "bg-success-100", name: "success-100" },
+  { className: "bg-success-900", name: "success-900" },
+  { className: "bg-whatsapp", name: "whatsapp" },
+];
+
+/** Typography, reconciled colors and shadow tokens from the Figma text and effect styles. */
 export function TokensShowcase() {
   return (
     <div className="flex flex-col gap-8">
@@ -49,8 +66,19 @@ export function TokensShowcase() {
         <p className="font-label text-b2 tracking-normal">Inter version: font-label text-b2 tracking-normal</p>
       </div>
       <div className="flex flex-col gap-3">
+        <p className="text-c2 text-grey-600">Greys and extra colors</p>
+        <div className="flex flex-wrap gap-4">
+          {colors.map(({ className, name }) => (
+            <div key={name} className="flex flex-col gap-1">
+              <div className={`h-12 w-24 border border-grey-100 ${className}`} />
+              <code className="text-c1 tracking-normal text-grey-600">{name}</code>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-col gap-3">
         <p className="text-c2 text-grey-600">Shadows</p>
-        <div className="grid grid-cols-2 gap-6 bg-grey-50 p-6 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-6 bg-cool-grey-50 p-6 sm:grid-cols-4">
           {shadows.map((shadow) => (
             <div key={shadow} className={`flex h-20 items-center justify-center rounded-xl bg-white text-b4 ${shadow}`}>
               {shadow}

@@ -86,7 +86,7 @@ export function Modal({
       }}
       onClick={handleBackdropClick}
       className={
-        "m-auto w-[350px] max-w-[calc(100%-2rem)] overflow-hidden rounded-xl border-[1.5px] border-grey-100 bg-grey-50 p-0 " +
+        "m-auto w-[350px] max-w-[calc(100%-2rem)] overflow-hidden rounded-xl border-[1.5px] border-cool-grey-100 bg-cool-grey-50 p-0 " +
         `backdrop:bg-black/40 ${className}`
       }
     >

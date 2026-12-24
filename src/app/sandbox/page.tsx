@@ -7,14 +7,14 @@ import { ModalShowcase } from "./ModalShowcase";
 import { TokensShowcase } from "./TokensShowcase";
 
 const variants: ButtonVariant[] = ["filled", "outline", "ghost"];
-const sizes: ButtonSize[] = ["giant", "large", "medium", "small", "tiny"];
+const sizes: ButtonSize[] = ["giant", "large", "medium", "small", "compact", "tiny"];
 
 /** Labeled block used to group the examples of a single component. */
 function Showcase({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-4">
       <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
-      <div className="flex flex-col gap-6 rounded-lg border border-dashed border-zinc-300 p-6 dark:border-zinc-700">
+      <div className="flex flex-col gap-6 border border-dashed border-zinc-300 p-6 dark:border-zinc-700">
         {children}
       </div>
     </section>
@@ -38,8 +38,8 @@ export default function SandboxPage() {
                       variant={variant}
                       size={size}
                       disabled={disabled}
-                      leftIcon={<ArrowLeft aria-hidden strokeWidth={2} />}
-                      rightIcon={<ArrowRight aria-hidden strokeWidth={2} />}
+                      leftIcon={<ArrowLeft aria-hidden />}
+                      rightIcon={<ArrowRight aria-hidden />}
                     >
                       Button first Test 
                     </Button>
@@ -56,7 +56,7 @@ export default function SandboxPage() {
                       variant={variant}
                       size={size}
                       disabled={disabled}
-                      leftIcon={<ArrowUp aria-hidden strokeWidth={2} />}
+                      leftIcon={<ArrowUp aria-hidden />}
                       aria-label="Scroll to top"
                     />
                   </div>
