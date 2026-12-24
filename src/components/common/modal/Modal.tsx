@@ -94,12 +94,12 @@ export function Modal({
         {(title || message) && (
           <div className="flex flex-col gap-1 text-center">
             {title && (
-              <h2 id={titleId} className="text-base leading-6 font-semibold text-black">
+              <h2 id={titleId} className="text-s2 text-black">
                 {title}
               </h2>
             )}
             {message && (
-              <p id={messageId} className="text-sm leading-5 text-grey-600">
+              <p id={messageId} className="text-b3 text-grey-600">
                 {message}
               </p>
             )}

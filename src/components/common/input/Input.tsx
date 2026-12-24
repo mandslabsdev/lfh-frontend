@@ -27,13 +27,13 @@ const fieldBaseClasses =
   "flex w-full items-center gap-3 border-[1.5px] transition-colors [&_svg]:size-6 [&_svg]:shrink-0";
 
 const fieldSizeClasses: Record<InputSize, string> = {
-  large: "rounded-xl p-3",
-  medium: "rounded-lg px-3 py-2",
+  large: "p-3",
+  medium: "px-3 py-2",
 };
 
 const textSizeClasses: Record<InputSize, string> = {
-  large: "text-base leading-6",
-  medium: "text-sm leading-5",
+  large: "text-b1",
+  medium: "text-b3",
 };
 
 /** Default, hover and focus colors when there is no status. */
@@ -116,7 +116,7 @@ export function Input({
   return (
     <div className={`group flex w-full flex-col gap-2 ${containerClassName}`}>
       {label && (
-        <label htmlFor={inputId} className="font-label text-base leading-6 font-medium text-black">
+        <label htmlFor={inputId} className="font-label text-b2 tracking-normal text-black">
           {label}
         </label>
       )}
@@ -139,7 +139,7 @@ export function Input({
       </div>
 
       {helperText && (
-        <p id={helperId} className={`text-sm leading-5 ${helperStateClasses}`}>
+        <p id={helperId} className={`text-b3 ${helperStateClasses}`}>
           {helperText}
         </p>
       )}

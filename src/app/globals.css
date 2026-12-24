@@ -88,55 +88,72 @@
 
 /*
  * Typography and shadows from the same Figma page (text and effect styles).
- * Each text token sets size, line height and weight: text-h1, text-b3, text-button-large.
+ * Each text token sets size, line height, weight and letter spacing: text-h1, text-b3, text-button-large.
  * The family is separate: font-sans (Poppins, default) or font-label (Inter).
+ * The tight letter spacing is only for Poppins: with Inter add tracking-normal.
+ * S2 keeps a 24px line height: the 14px in Figma would overlap two-line titles.
  */
 @theme {
   --text-h1: 3rem;
   --text-h1--line-height: 3.625rem;
   --text-h1--font-weight: 600;
+  --text-h1--letter-spacing: -0.08em;
   --text-h2: 2.5rem;
   --text-h2--line-height: 3rem;
   --text-h2--font-weight: 600;
+  --text-h2--letter-spacing: -0.08em;
   --text-h3: 2rem;
   --text-h3--line-height: 2.375rem;
   --text-h3--font-weight: 600;
+  --text-h3--letter-spacing: -0.08em;
   --text-h4: 1.75rem;
   --text-h4--line-height: 2.125rem;
   --text-h4--font-weight: 600;
+  --text-h4--letter-spacing: -0.08em;
   --text-h5: 1.5rem;
   --text-h5--line-height: 1.75rem;
   --text-h5--font-weight: 600;
+  --text-h5--letter-spacing: -0.08em;
   --text-s1: 1.125rem;
   --text-s1--line-height: 1.75rem;
   --text-s1--font-weight: 600;
+  --text-s1--letter-spacing: -0.08em;
   --text-s2: 1rem;
   --text-s2--line-height: 1.5rem;
-  --text-s2--font-weight: 600;
+  --text-s2--font-weight: 700;
+  --text-s2--letter-spacing: -0.08em;
   --text-b1: 1rem;
   --text-b1--line-height: 1.5rem;
   --text-b1--font-weight: 400;
+  --text-b1--letter-spacing: -0.08em;
   --text-b2: 1rem;
   --text-b2--line-height: 1.5rem;
   --text-b2--font-weight: 500;
+  --text-b2--letter-spacing: -0.08em;
   --text-b3: 0.875rem;
   --text-b3--line-height: 1.25rem;
   --text-b3--font-weight: 400;
+  --text-b3--letter-spacing: -0.08em;
   --text-b4: 0.875rem;
   --text-b4--line-height: 1.25rem;
   --text-b4--font-weight: 500;
+  --text-b4--letter-spacing: -0.08em;
   --text-c1: 0.75rem;
   --text-c1--line-height: 1rem;
   --text-c1--font-weight: 400;
+  --text-c1--letter-spacing: -0.08em;
   --text-c2: 0.75rem;
   --text-c2--line-height: 1rem;
   --text-c2--font-weight: 500;
+  --text-c2--letter-spacing: -0.08em;
   --text-c3: 0.625rem;
   --text-c3--line-height: 0.875rem;
   --text-c3--font-weight: 500;
+  --text-c3--letter-spacing: -0.08em;
   --text-label: 0.75rem;
   --text-label--line-height: 1rem;
   --text-label--font-weight: 500;
+  --text-label--letter-spacing: -0.02em;
   --text-button-giant: 1.125rem;
   --text-button-giant--line-height: 1.5rem;
   --text-button-giant--font-weight: 600;

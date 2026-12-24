@@ -6,7 +6,7 @@ const textStyles = [
   { className: "text-h4", name: "H4", spec: "28 / 34 · 600" },
   { className: "text-h5", name: "H5", spec: "24 / 28 · 600" },
   { className: "text-s1", name: "S1 Subtitle", spec: "18 / 28 · 600" },
-  { className: "text-s2", name: "S2 Subtitle", spec: "16 / 24 · 600" },
+  { className: "text-s2", name: "S2 Subtitle", spec: "16 / 24 · 700" },
   { className: "text-b1", name: "B1 Body", spec: "16 / 24 · 400" },
   { className: "text-b2", name: "B2 Body", spec: "16 / 24 · 500" },
   { className: "text-b3", name: "B3 Body", spec: "14 / 20 · 400" },
@@ -46,7 +46,7 @@ export function TokensShowcase() {
             <span className="text-c1 text-grey-500">{spec}</span>
           </div>
         ))}
-        <p className="font-label text-b2">Inter version: font-label text-b2</p>
+        <p className="font-label text-b2 tracking-normal">Inter version: font-label text-b2 tracking-normal</p>
       </div>
       <div className="flex flex-col gap-3">
         <p className="text-c2 text-grey-600">Shadows</p>
